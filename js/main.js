@@ -1,5 +1,6 @@
 import { getUsers } from "./api.js";
 import { getPosts } from "./posts.js";
+import { filterUsers } from "./filter.js";
 import { KEYS, load, save, saveCache, loadCache } from "./storage.js";
 import { renderUsers, showMessage } from "./ui.js";
 
@@ -12,9 +13,7 @@ const state = {
 };
 
 function visibleUsers() {
-  return state.users
-    .filter((u) => u.name.toLowerCase().includes(state.search))
-    .filter((u) => !state.favOnly || state.favs.includes(u.id));
+  return filterUsers(state.users, state);
 }
 
 const render = () => renderUsers(visibleUsers(), state.favs, state.openPosts);
