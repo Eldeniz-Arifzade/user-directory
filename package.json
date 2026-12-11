@@ -5,10 +5,19 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test",
-    "start": "npx serve ."
+    "start": "npx serve .",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
+  }
 }
