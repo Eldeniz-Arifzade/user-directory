@@ -1,6 +1,6 @@
 import { getUsers } from "./api.js";
 import { getPosts } from "./posts.js";
-import { filterUsers } from "./filter.js";
+import { filterUsers, sortUsers } from "./filter.js";
 import { KEYS, load, save, saveCache, loadCache } from "./storage.js";
 import { renderUsers, showMessage } from "./ui.js";
 
@@ -9,17 +9,23 @@ const state = {
   favs: load(KEYS.favs, []),
   search: "",
   favOnly: false,
+  sortBy: "name",
   openPosts: {},
 };
 
 function visibleUsers() {
-  return filterUsers(state.users, state);
+  return sortUsers(filterUsers(state.users, state), state.sortBy);
 }
 
 const render = () => renderUsers(visibleUsers(), state.favs, state.openPosts);
 
 document.getElementById("search").addEventListener("input", (e) => {
   state.search = e.target.value.trim().toLowerCase();
+  render();
+});
+
+document.getElementById("sort").addEventListener("change", (e) => {
+  state.sortBy = e.target.value;
   render();
 });
 
